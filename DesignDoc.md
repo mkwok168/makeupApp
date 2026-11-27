@@ -3,16 +3,15 @@ Many people like using makeup, but an upcoming concern with cosmetic usage is th
 I'm going to build an app that scans a product/ingredient-label and gives the user the problems with the ingredients (with evidence) and recommends a professionally-reviewed natural recipe that will make a similar cosmetic product.
 
 Tech stack list:
-- flutter (for mobile app development)
+- flask
 - database: sql
 - written in python
-- APIs: Flask
 - use EU CosIng for ingredient information
 
 
 Milestone list:
 1. create a list of popular mainstream makeup products (store by name, brand, category, ingredient list, image)
-2. create flutter project and create home, search, and results screens
+2. create flask app and create home, search, and results screens
 3. be able to pull from EU CosIng for ingredient information
 4. use a text recognition tool & be able to identify ingredient-list section from extracted text
 5. create product analysis results screen
