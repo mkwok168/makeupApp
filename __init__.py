@@ -2,6 +2,9 @@ from flask import Flask, render_template
 
 app = Flask(__name__)
 
+#creates db when flask starts
+data.create_tables()
+
 @app.route("/")
 def home():
     return render_template("homepage.html")
