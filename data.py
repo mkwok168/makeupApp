@@ -536,7 +536,7 @@ def delete_row(table, ID_fieldname, id):
 
 
 #=============================[SEARCH LOGIC]=============================#
-#steps:
+#steps: (tldr: using regex to find keywords)
 #1. look in name for category name
     # if not found, say "no category found"
     # if found, go to step 2
