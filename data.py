@@ -1,5 +1,6 @@
 import sqlite3
-import os
+import os  #os used to interact w file system
+import re  #re used for regex
 
 DB_FILE = os.path.join(os.path.dirname(__file__), 'data.db')
 
@@ -532,6 +533,71 @@ def delete_row(table, ID_fieldname, id):
     # use ? for unsafe/user provided variables
     sqlite(f'DELETE FROM {table} WHERE {ID_fieldname} = ?', (id,))
 
+
+
+#=============================[SEARCH LOGIC]=============================#
+#steps:
+#1. look in name for category name
+    # if not found, say "no category found"
+    # if found, go to step 2
+#2. go through recipes in that category and look for name in recipe name
+#3. do a point system and return highest point recipe
+
+def find_category(name):  #step 1
+    name = name.lower()
+    category_ids = get_all_categories()
+
+    for category_id in category_ids:
+        category_name = get_category_name(category_id).lower()
+
+        if re.search(r'\b' + category_name + r'\b', name):
+            return category_id
+
+    return None
+
+def get_keywords(name):  #step 2
+    name = name.lower()
+    keywords = re.findall(r'\b\w+\b', name)
+
+    for i in range(len(keywords)):
+        if keywords[i] == 'powdered':
+            keywords[i] = 'powder'
+
+    return keywords
+
+def match_score(name, recipe_name, category_id):  #step 3
+    keywords = get_keywords(name)
+    recipe_keywords = get_keywords(recipe_name)
+    category_keywords = get_keywords(get_category_name(category_id))
+
+    score = 0
+
+    for word in recipe_keywords:
+        if word in keywords and word not in category_keywords:
+            score += 1
+
+    return score
+
+#putting it all tgt --- returns highest point recipe
+def search_recipes(name):
+    category_id = find_category(name)
+
+    if category_id is None:
+        return None
+
+    recipes = get_recipes_by_category(category_id)
+
+    temp = None
+    highest_score = -1
+
+    for recipe in recipes:
+        score = match_score(name, recipe['name'], category_id)
+
+        if score > highest_score:
+            highest_score = score
+            temp = recipe
+
+    return temp
 
 # ==============================[INPUTTING INFO]=============================#
 
