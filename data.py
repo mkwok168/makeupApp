@@ -71,6 +71,106 @@ def create_tables():
     create_recipe_ingredients_table()
 
 
+
+#=============================[RECIPES]=============================#
+#---------[modifiers]---------#
+def add_recipe(category_id, name, instructions, description="", source_url="", safety_notes="", reviewed_by=""):
+    add_recipes_row([None, category_id, name, description, instructions, source_url, safety_notes, reviewed_by])
+    return "success"
+
+
+def change_recipe_name(recipe_id, new_name):
+    update_recipes_row(recipe_id, 'name', new_name)
+
+
+def change_recipe_description(recipe_id, new_description):
+    update_recipes_row(recipe_id, 'description', new_description)
+
+
+def change_recipe_instructions(recipe_id, new_instructions):
+    update_recipes_row(recipe_id, 'instructions', new_instructions)
+
+
+def change_recipe_source(recipe_id, new_source):
+    update_recipes_row(recipe_id, 'source_url', new_source)
+
+
+def change_recipe_safety_notes(recipe_id, new_notes):
+    update_recipes_row(recipe_id, 'safety_notes', new_notes)
+
+
+def change_recipe_reviewer(recipe_id, new_reviewer):
+    update_recipes_row(recipe_id, 'reviewed_by', new_reviewer)
+
+
+#---------[verification]---------#
+
+
+def recipe_exists(recipe_id):
+    return recipe_id in get_all_recipes()
+
+
+def recipe_name_exists(name):
+    data = get_row_list('recipes', 'name', name)
+    return len(data) > 0
+
+
+#---------[recipes-helpers]---------#
+
+
+def get_recipes_field(recipe_id, field_name):
+    return get_field('recipes', 'recipe_id', recipe_id, field_name)
+
+
+def add_recipes_row(values):
+    add_row('recipes', values)
+
+
+def update_recipes_row(recipe_id, col_name, col_val):
+    update_row('recipes', 'recipe_id', recipe_id, col_name, col_val)
+
+
+
+#=============================[INGREDIENTS]=============================#
+#---------[accessors]---------#
+
+
+#return list of ingredient ids
+def get_all_ingredients():
+    data = get_col('ingredients', 'ingredient_id')
+    return data
+
+
+def get_ingredient_name(ingredient_id):
+    return get_ingredients_field(ingredient_id, 'name')
+
+
+def get_ingredient_id(name):
+    return get_field('ingredients', 'name', name, 'ingredient_id')
+
+
+def get_ingredient_data(ingredient_id):
+    if not ingredient_exists(ingredient_id):
+        return {}
+    keys = INGREDIENTS_COLS
+    values = get_row('ingredients', 'ingredient_id', ingredient_id)
+    d = list_to_dict(keys, values)
+    return d
+
+
+#---------[modifiers]---------#
+
+def add_ingredient(name):
+    name = name.strip()
+    add_ingredients_row([None, name])
+    return 'success'
+
+
+
+
+
+
+
 #=============================[GENERAL=HELPERS]=============================#
 
 #---------[sqlite]---------#
@@ -216,4 +316,10 @@ def delete_row(table, ID_fieldname, id):
     # use ? for unsafe/user provided variables
     sqlite(f'DELETE FROM {table} WHERE {ID_fieldname} = ?', (id,))
 
-
+#return only uniques in list
+def unique_only(lst):
+    new_lst = []
+    for item in lst:
+        if item not in new_lst:
+            new_lst += [item]
+    return new_lst
