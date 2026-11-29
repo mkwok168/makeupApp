@@ -3,9 +3,51 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Natural Makeup</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5ed;
+            width: 70%;
+            margin: 50px auto;
+        }
+
+        h1 {
+            color: #46543c;
+        }
+        input {
+            width: 70%;
+            padding: 10px;
+            border: 1px solid black;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #46543c;
+            color: white;
+            border: 1px solid black;
+            cursor: pointer;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+
 </head>
 <body>
+
+
     <h1>Discover Natural Makeup</h1>
+    <p>Find natural alternatives to your makeup products.</p>
+
+    <form action="/search" method="POST">
+        <input type="text" name="name" placeholder="Enter makeup product">
+        <button type="submit">Search</button>
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
     
 </body>
 </html>

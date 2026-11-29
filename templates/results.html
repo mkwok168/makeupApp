@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ recipe['name'] }}</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5ed;
+            width: 70%;
+            margin: 50px auto;
+        }
+        h1, h2 {
+            color: #46543c;
+        }
+        a {
+            color: #46543c;
+        }
+
+        ul {
+
+            padding: 0;
+            list-style: none;
+        }
+        .instructions {
+            white-space: pre-line;  /* Preserve line breaks, no other whitespace */
+        }
+    </style>
+</head>
+<body>
+
+    <a href="/">Back to search</a>
+
+    <h1>{{ recipe['name'] }}</h1>
+    <p>{{ recipe['description'] }}</p>
+
+    <h2>Ingredients</h2>
+
+    <ul>
+        {% for ingredient in ingredients %}
+            <li>
+                {{ ingredient['name'] }} -
+                {{ ingredient['quantity'] }}
+                {{ ingredient['unit'] }}
+            </li>
+        {% endfor %}
+    </ul>
+
+    <h2>Instructions</h2>
+    <p class="instructions">{{ recipe['instructions'] }}</p>
+
+    <h2>Safety notes</h2>
+    <p>{{ recipe['safety_notes'] }}</p>
+    <p>Recipe safety has not been independently verified.</p>
+
+    <h2>Source</h2>
+    <p>{{ recipe['source_url'] }}</p>
+    <p>Reviewed by: {{ recipe['reviewed_by'] }}</p>
+
+</body>
+</html>
