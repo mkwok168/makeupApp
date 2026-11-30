@@ -36,6 +36,11 @@ Setup instructions:
 5. install all the requirements: ($ pip install -r requirements)
 6. run flask app: ($ python __init__.py)
 7. open http://127.0.0.1:5000 in browser
+8. Test:
+  - ex input a: Deep mauve blush
+  - ex output a: Deep mauve powdered blush recipe
+  - ex input b: Mascara
+  - ex output b: This product is not supported yet.  Try...
 
 Roadmap:
 -[X] Create flask app
