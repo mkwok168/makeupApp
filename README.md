@@ -7,6 +7,7 @@ Many people like using makeup, but a growing concern with cosmetic usage is the 
 
 How it works:
 Enter the name of the makeup product into the search bar.  The recipe recommendation logic uses regex to search for the category of the product.  If the category isn't found, an error message is displayed.  If the category is found, more regex is used to find keywords that match between available recipes and the product name -- a point system is used to determine which recipe matches the best.  The winning recipe is displayed in the results page, including the recipe's name, description, ingredients, measurements, instructions, source, safety notes, and reviewer information.
+![System Diagram](System%20Diagram.png)
 
 MVP Scope:  
 - database with a few popular makeup categories and 1+ recipes in each category
