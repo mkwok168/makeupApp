@@ -1,19 +1,26 @@
-Many people like using makeup, but an upcoming concern with cosmetic usage is the toxicity of mainstream makeup products.  People are turning to "natural" cosmetics but find that they aren't actually organic.
+Many people like using makeup, but a growing concern with cosmetic usage is the toxicity of mainstream makeup products.  People are turning to "natural" cosmetics but find that they aren't actually organic.
 
-I'm going to build an app that scans a product/ingredient-label and gives the user the problems with the ingredients (with evidence) and recommends a professionally-reviewed natural recipe that will make a similar cosmetic product.
+I'm going to build an app that takes the name of a makeup product and recommends a makeup recipe to make a similar product using natural ingredients.  The ingredient list, measurements, instructions, safety notes, and source of the recipe will also be provided.
+
 
 Tech stack list:
 - flask
 - database: sql
-- written in python
-- use EU CosIng for ingredient information
+- backend: python
+- frontend: html/css
+- regex used for recipe matching
 
 
 Milestone list:
-1. create a list of popular mainstream makeup products (store by name, brand, category, ingredient list, image)
-2. create flask app and create home, search, and results screens
-3. be able to pull from EU CosIng for ingredient information
-4. use a text recognition tool & be able to identify ingredient-list section from extracted text
-5. create product analysis results screen
-6. find a DIY makeup recipes that covers the list from step 1
-7. develop DIY recipe recommendation algorithm (pulls from step 6)
+1. create a list of popular mainstream makeup categories
+2. Find DIY makeup recipes in each makeup category and collect recipe info (name, category, ingredients, measurements, instructions, description, source, safety notes, reviewer)
+3. create SQL database to store categories, recipes, ingredients
+4. write recipe recommendation logic
+   a. look in name for category name
+     - if not found, say "no category found"
+     - if found, go to step 2
+   b. go through recipes in that category and look for name in recipe name
+   c. do a point system and return highest point recipe
+5. create homepage and result pages
+6. connect frontend to database and recipe recommendation logic (done in init)
+7. test
