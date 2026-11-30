@@ -3,23 +3,20 @@
 Goal:  Allow natural makeup enthusiasts to easily access professionally reviewed natural DIY cosmetic recipes that are similar to mainstream products.
 
 MVP Scope:  
-- product database with 20-30 mainstream products + ingredients
-- Flutter mobile app with home, search, and results screens
-- users are able to search for products by name or photo of ingredient labels/when the camera is pointed at the label
-- EU CosIng used to make an ingredient information database
-- results screen will include ingredient functions in the mainstream product (and why they're harmful) + recommended DIY recipe
+- database with a few popular makeup categories and 1+ recipes in each category
+- flask web app with a homepage and results page
+- be able to search makeup product by name in homepage and recommended recipe displayed in results page
+- regex used in recipe recommendation logic
 
 Future Plans:
-- Expand product database
-- AI powered ingredient explanations
-- more developed DIY recipe and product matching
+- Expand categories and recipes in database
+- more developed DIY recipe and product matching (possibly using LLM algorithm)
 - ability for users to make accounts to save recipes and ingredient analyses
 - recommend verified alternative natural makeup products
-- integrate shopping links/in-app purchases
   
-Tech Stack: 
-- flutter (for mobile app development)
+Tech stack list:
+- flask
 - database: sql
-- written in python
-- APIs: Flask
-- use EU CosIng for ingredient information
+- backend: python
+- frontend: html/css
+- regex used for recipe matching
